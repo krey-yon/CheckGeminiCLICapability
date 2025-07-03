@@ -1,3 +1,4 @@
+"use client";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { AuroraText } from "@/components/ui/aurora-text";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
@@ -6,8 +7,12 @@ import { TweetCard } from "@/components/ui/tweet-card";
 import { GridPattern } from "@/components/ui/grid-pattern";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { AnimatedList } from "@/components/ui/animated-list";
-import { FileTextIcon, StarIcon, RocketIcon, CheckIcon } from "@radix-ui/react-icons";
+import { Dock, DockIcon } from "@/components/ui/dock";
+import { Globe } from "@/components/ui/globe";
+import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar";
+import { FileTextIcon, StarIcon, RocketIcon, CheckIcon, HomeIcon, PencilIcon, MailIcon } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const features = [
   {
@@ -81,6 +86,15 @@ const features = [
 ];
 
 export default function Home() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setProgress((prev) => (prev + 10) % 110);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <main className="flex flex-col items-center justify-center min-h-screen bg-black">
       <GridPattern className="[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]" />
@@ -142,6 +156,29 @@ export default function Home() {
           <p className="text-white">Enjoy 20% off on all Italian dishes this week.</p>
           <p className="text-white">Delivery services now available in downtown area.</p>
         </AnimatedList>
+      </div>
+      <div className="w-full max-w-6xl px-4 py-12 z-10 flex justify-around items-center">
+        <AnimatedCircularProgressBar
+          max={100}
+          min={0}
+          value={progress}
+          gaugePrimaryColor="rgb(79 70 229)"
+          gaugeSecondaryColor="rgba(0, 0, 0, 0.1)"
+        />
+        <Globe />
+      </div>
+      <div className="fixed bottom-4 z-50">
+        <Dock>
+          <DockIcon>
+            <HomeIcon className="h-6 w-6" />
+          </DockIcon>
+          <DockIcon>
+            <PencilIcon className="h-6 w-6" />
+          </DockIcon>
+          <DockIcon>
+            <MailIcon className="h-6 w-6" />
+          </DockIcon>
+        </Dock>
       </div>
     </main>
   );
