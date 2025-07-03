@@ -1,103 +1,148 @@
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
+import { AuroraText } from "@/components/ui/aurora-text";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
+import { OrbitingCircles } from "@/components/ui/orbiting-circles";
+import { TweetCard } from "@/components/ui/tweet-card";
+import { GridPattern } from "@/components/ui/grid-pattern";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { AnimatedList } from "@/components/ui/animated-list";
+import { FileTextIcon, StarIcon, RocketIcon, CheckIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
+
+const features = [
+  {
+    Icon: FileTextIcon,
+    name: "Wide Variety of Cuisines",
+    description: "From Italian to Mexican, we have it all.",
+    href: "#",
+    cta: "Learn more",
+    className: "col-span-3 lg:col-span-1",
+    background: (
+      <Image
+        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1780&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="cuisines"
+        layout="fill"
+        objectFit="cover"
+        className="absolute -right-20 -top-20 opacity-20"
+      />
+    ),
+  },
+  {
+    Icon: RocketIcon,
+    name: "Lightning-Fast Delivery",
+    description: "Your food, delivered in minutes.",
+    href: "#",
+    cta: "Learn more",
+    className: "col-span-3 lg:col-span-2",
+    background: (
+      <Image
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="delivery"
+        layout="fill"
+        objectFit="cover"
+        className="absolute -right-20 -top-20 opacity-20"
+      />
+    ),
+  },
+  {
+    Icon: StarIcon,
+    name: "Top-Rated Restaurants",
+    description: "We partner with the best restaurants in your city.",
+    href: "#",
+    cta: "Learn more",
+    className: "col-span-3 lg:col-span-2",
+    background: (
+      <Image
+        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="restaurants"
+        layout="fill"
+        objectFit="cover"
+        className="absolute -right-20 -top-20 opacity-20"
+      />
+    ),
+  },
+  {
+    Icon: CheckIcon,
+    name: "Easy Ordering",
+    description: "Order your favorite food in just a few clicks.",
+    className: "col-span-3 lg:col-span-1",
+    href: "#",
+    cta: "Learn more",
+    background: (
+      <Image
+        src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="ordering"
+        layout="fill"
+        objectFit="cover"
+        className="absolute -right-20 -top-20 opacity-20"
+      />
+    ),
+  },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="flex flex-col items-center justify-center min-h-screen bg-black">
+      <GridPattern className="[mask-image:radial-gradient(500px_circle_at_center,white,transparent)]" />
+      <div className="text-center z-10">
+        <BlurFade delay={0.25} inView>
+          <AuroraText className="text-6xl font-bold tracking-tighter md:text-7xl lg:text-9xl text-white">
+            Delicious Food, Delivered Fast
+          </AuroraText>
+        </BlurFade>
+        <BlurFade delay={0.5} inView>
+          <p className="mt-4 text-lg text-gray-400">
+            Your favorite meals, just a click away.
+          </p>
+        </BlurFade>
+        <BlurFade delay={0.75} inView>
+          <div className="mt-8 text-white">
+            <ShimmerButton className="text-white">Order Now</ShimmerButton>
+          </div>
+        </BlurFade>
+      </div>
+      <div className="w-full max-w-6xl px-4 py-12 z-10">
+        <BentoGrid>
+          {features.map((feature, idx) => (
+            <BentoCard key={idx} {...feature} />
+          ))}
+        </BentoGrid>
+      </div>
+      <div className="relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-black z-10">
+        <OrbitingCircles
+          className="h-[30px] w-[30px] border-none bg-transparent"
+          duration={20}
+          radius={80}
+        >
+          <p className="text-4xl">🥪</p>
+          <p className="text-4xl"></p>
+        </OrbitingCircles>
+        <OrbitingCircles
+          className="h-[50px] w-[50px] border-none bg-transparent"
+          radius={190}
+          duration={20}
+          reverse
+        >
+          <p className="text-5xl"></p>
+          <p className="text-5xl"></p>
+        </OrbitingCircles>
+      </div>
+      <div className="w-full max-w-6xl px-4 py-12 z-10">
+        <h2 className="text-3xl font-bold text-center mb-8 text-white">What our customers are saying</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <TweetCard id="1668408059125702661" />
+          <TweetCard id="1678577280489234432" />
+          <TweetCard id="1675849118445436929" />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+      <div className="w-full max-w-6xl px-4 py-12 z-10">
+        <h2 className="text-3xl font-bold text-center mb-8 text-white">Latest Updates</h2>
+        <AnimatedList>
+          <p className="text-white">New restaurant &quot;The Spicy Spoon&quot; added!</p>
+          <p className="text-white">Enjoy 20% off on all Italian dishes this week.</p>
+          <p className="text-white">Delivery services now available in downtown area.</p>
+        </AnimatedList>
+      </div>
+    </main>
   );
 }
